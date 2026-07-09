@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+   *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+background:none;
+color:none;
+}
+
+.cart-icon{
+position:relative;
+font-size:30px;
+cursor:pointer;
+color: black;
+}
+
+.cart-icon span{
+position:absolute;
+top:-8px;
+right:-10px;
+background:red;
+color:white;
+width:20px;
+height:20px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:12px;
+}
+
+.products{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:40px;
+flex-wrap:wrap;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+text-align:center;
+width:220px;
+}
+
+.product img{
+width:180px;
+height:180px;
+object-fit:cover;
+}
+
+.product button{
+margin-top:15px;
+padding:10px 20px;
+background:#eb0808;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.cart{
+position:fixed;
+top:0;
+right:-420px;
+width:400px;
+height:100%;
+background:white;
+box-shadow:-5px 0 15px rgba(0,0,0,.3);
+transition:.4s;
+display:flex;
+flex-direction:column;
+z-index:1000;
+}
+
+.cart.active{
+right:0;
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+padding:20px;
+background:black;
+color:white;
+}
+
+.cart-header button{
+background:black;
+border:none;
+font-size:30px;
+color:white;
+cursor:pointer;
+}
+
+#cart-items{
+flex:1;
+overflow-y:auto;
+padding:20px;
+}
+
+.cart-item{
+display:flex;
+align-items:center;
+margin-bottom:20px;
+border-bottom:1px solid #ddd;
+padding-bottom:10px;
+}
+
+.cart-item img{
+width:70px;
+height:70px;
+object-fit:cover;
+margin-right:10px;
+}
+
+.cart-info{
+flex:1;
+}
+
+.remove{
+background:red;
+color:white;
+border:none;
+padding:5px 10px;
+cursor:pointer;
+border-radius:4px;
+}
+
+.cart-footer{
+padding:20px;
+border-top:1px solid #ddd;
+}
+
+.checkout{
+width:100%;
+padding:15px;
+background:green;
+color:white;
+border:none;
+font-size:18px;
+cursor:pointer;
+margin-top:15px;
+} 
+.myicone{
+    padding: 25px 35px;
+    width: 40px;
+  } 
+  .myicone a{
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+    width: 50px;
+  } 
+  .myicone i{
+    width: 50px;
+  }   
+   footer{
+    
+    background-color:black;
+     
+}
+.footerContanier{
+    width: 100%;
+    height: 100px;
+    padding: 30px 50px 20px;
+}
+.socialicons{
+    display: flex;
+    justify-content: center;
+}
+.socialicons a{
+    text-decoration: none;
+    padding: 10px;
+    background-color: white;
+    margin: 1px;
+    border-radius: 50%;
+}
+.socialicons a i{
+    font-size: 1.5em;
+    color: black;
+    opacity: 0.9s;
+}
+.socialicons a:hover i{
+    color: rgb(177, 171, 171);
+    transition: 0,5s;
+}
+.footernav{
+    margin: 7px 590px;
+    color: white;
+    font-size: 10px;
+    font-family:Helvetica, sans-serif;
+    font-weight: 400;
+
+}
+.footernav ul{
+    display: flex;
+    justify-content: center;  
+}
+.footernav ul li a{
+    color: white;
+    margin: 20px;
+    text-decoration: none;
+    font-size: 1.2em;
+    opacity: 0.7;
+    transition: 0,5s;
+}
+.footernav ul li a:hover{
+    opacity: 1; 
+
+}
+.footerButton{
+    background-color: #f7f3f3;
+    padding: 20px;
+    text-align: center;
+}
+.footerButton p{
+    color: black;
+}
+.desinger{
+    opacity: 0.5;
+    gap: 400px;
+    margin: 0px 0px;
+    color: #000;
+} 
+</style>
+</head>
+<body>
+
+<header>
+     <div class="myicone">
+<a href="index.html"><i class="fa-solid fa-arrow-left"></i></a>
+  </div>
+
+
+<div class="cart-icon" id="cartBtn">
+<i class="fa-solid fa-cart-shopping"></i>
+<span id="cart-count">0</span>
+</div>
+
+</header>
+
+
+<div class="products">
+
+<div class="product">
+<img src="images (28).jpg">
+<h3>Running Shoe</h3>
+<p>R850</p>
+
+<button
+class="add-cart"
+data-name="Running Shoe"
+data-price="850"
+data-image="images (28).jpg">
+Add to Cart
+</button>
+
+</div>
+
+
+<div class="product">
+
+<img src="images (27).jpg">
+
+<h3>Smart Watch</h3>
+
+<p>R1200</p>
+
+<button
+class="add-cart"
+data-name="Smart Watch"
+data-price="1200"
+data-image="images (27).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+<div class="product">
+
+<img src="images (27).jpg">
+
+<h3>Smart Watch</h3>
+
+<p>R1200</p>
+
+<button
+class="add-cart"
+data-name="Smart Watch"
+data-price="1200"
+data-image="images (27).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="product">
+
+<img src="images (27).jpg">
+
+<h3>Smart Watch</h3>
+
+<p>R1200</p>
+
+<button
+class="add-cart"
+data-name="Smart Watch"
+data-price="1200"
+data-image="images (27).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="product">
+
+<img src="images (27).jpg">
+
+<h3>Smart Watch</h3>
+
+<p>R1200</p>
+
+<button
+class="add-cart"
+data-name="Smart Watch"
+data-price="1200"
+data-image="images (27).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="product">
+
+<img src="images (27).jpg">
+
+<h3>Smart Watch</h3>
+
+<p>R1200</p>
+
+<button
+class="add-cart"
+data-name="Smart Watch"
+data-price="1200"
+data-image="images (27).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="product">
+
+<img src="images (27).jpg">
+
+<h3>Smart Watch</h3>
+
+<p>R1200</p>
+
+<button
+class="add-cart"
+data-name="Smart Watch"
+data-price="1200"
+data-image="images (27).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="product">
+
+<img src="images (27).jpg">
+
+<h3>Smart Watch</h3>
+
+<p>R1200</p>
+
+<button
+class="add-cart"
+data-name="Smart Watch"
+data-price="1200"
+data-image="images (27).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+
+<div class="product">
+
+<img src="images (27).jpg">
+
+<h3>Smart Watch</h3>
+
+<p>R1200</p>
+
+<button
+class="add-cart"
+data-name="Smart Watch"
+data-price="1200"
+data-image="images (27).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+<div class="product">
+
+<img src="images (29).jpg">
+
+<h3>Headphones</h3>
+
+<p>R600</p>
+
+<button
+class="add-cart"
+data-name="Headphones"
+data-price="600"
+data-image="images (29).jpg">
+
+Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- Shopping Cart -->
+
+<div class="cart" id="cart">
+
+<div class="cart-header">
+
+<h2>Shopping Cart</h2>
+
+<button id="closeCart">&times;</button>
+
+</div>
+
+<div id="cart-items"></div>
+
+<div class="cart-footer">
+
+<h3>Total: R<span id="total">0</span></h3>
+
+<button class="checkout">Checkout</button>
+
+</div>
+
+</div>
+  <footer>
+     
+  <div class="footerButton">
+  <P>Copyrights Reserved Designer By<span class="desinger">Ntokozo Mankge</span></P>
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>
